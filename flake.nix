@@ -33,14 +33,18 @@
           ]);
         in
         {
-          default = pkgs.mkShellNoCC {
+          default = pkgs.mkShell {
             packages = [
               python
               pkgs.bcc
+              pkgs.clang
+              pkgs.libbpf
+              pkgs.bpftools
               (pkgs.writeShellScriptBin "nixsudo" ''
                 exec sudo PYTHONPATH="$PYTHONPATH" PATH="$PATH" "$@"
               '')
             ];
+            hardeningDisable = [ "stackprotector" "zerocallusedregs" ];
           };
         }
       );
